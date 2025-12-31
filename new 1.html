@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>منصة استقبال المداخلات - ملتقى اللغة العربية والذكاء الاصطناعي اللغوي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: "Tahoma", Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 25px 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border-radius: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 5px;
+      text-align: center;
+      color: #1a237e;
+    }
+    h2 {
+      font-size: 16px;
+      margin-top: 0;
+      text-align: center;
+      color: #3949ab;
+    }
+    .logo-area {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .logo-area img {
+      max-height: 70px;
+    }
+    p.description {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #333;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    input[type="file"] {
+      margin-top: 5px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .note {
+      font-size: 12px;
+      color: #777;
+      margin-top: -10px;
+      margin-bottom: 15px;
+    }
+    .required {
+      color: #d32f2f;
+    }
+    .btn-submit {
+      background-color: #1e88e5;
+      color: #fff;
+      border: none;
+      padding: 10px 25px;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-submit:hover {
+      background-color: #1565c0;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo-area">
+      <!-- ضع هنا شعار الجامعة/المخبر -->
+      <!-- <img src="logo.png" alt="شعار الجهة المنظمة" /> -->
+    </div>
+
+    <h1>منصة استقبال المداخلات</h1>
+    <h2>الملتقى الدولي: اللغة العربية والذكاء الاصطناعي اللغوي</h2>
+
+    <p class="description">
+      يُرجى تعبئة البيانات التالية بدقة، ثم رفع ملف المداخلة وفق الشروط المحددة في النداء للمشاركات.
+    </p>
+
+    <form action="upload.php" method="post" enctype="multipart/form-data">
+      <!-- بيانات الباحث -->
+      <label for="name">
+        الاسم الكامل للباحث الرئيس <span class="required">*</span>
+      </label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="affiliation">
+        المؤسسة/الجامعة والدولة <span class="required">*</span>
+      </label>
+      <input type="text" id="affiliation" name="affiliation" required />
+
+      <label for="email">
+        البريد الإلكتروني للتواصل <span class="required">*</span>
+      </label>
+      <input type="email" id="email" name="email" required />
+
+      <!-- بيانات المداخلة -->
+      <label for="title">
+        عنوان المداخلة <span class="required">*</span>
+      </label>
+      <input type="text" id="title" name="title" required />
+
+      <label for="track">
+        المحور العلمي <span class="required">*</span>
+      </label>
+      <select id="track" name="track" required>
+        <option value="">اختر المحور...</option>
+        <option value="ai_nlp_theory">الأسس النظرية للذكاء الاصطناعي اللغوي</option>
+        <option value="edu_apps">التطبيقات الحاسوبية في تعليم العربية</option>
+        <option value="lexicography">المعاجم الإلكترونية والمنصات الذكية</option>
+        <option value="generated_text">تحليل النصوص العربية المولَّدة آليًا</option>
+        <option value="ethics_law">قضايا أخلاقية وقانونية</option>
+        <option value="other">محاور أخرى ذات صلة</option>
+      </select>
+
+      <label for="type">
+        نوع المداخلة <span class="required">*</span>
+      </label>
+      <select id="type" name="type" required>
+        <option value="">اختر نوع المداخلة...</option>
+        <option value="full_paper">بحث كامل</option>
+        <option value="extended_abstract">ملخص موسَّع</option>
+        <option value="case_study">تجربة تطبيقية / دراسة حالة</option>
+        <option value="theoretical">ورقة تأطيرية / نظرية</option>
+      </select>
+
+      <label for="abstract">
+        ملخص المداخلة (150–250 كلمة)
+      </label>
+      <textarea id="abstract" name="abstract" placeholder="اكتب ملخصًا موجزًا يتضمن الإشكالية، الأهداف، المنهجية، وأهم النتائج المتوقعة."></textarea>
+
+      <!-- رفع الملف -->
+      <label for="file">
+        ملف المداخلة (PDF فقط) <span class="required">*</span>
+      </label>
+      <input type="file" id="file" name="file" accept=".pdf" required />
+      <div class="note">
+        يُرجى تسمية الملف باسم الباحث الرئيس وعنوان مختصر، وحجم لا يتجاوز 10 ميغابايت.
+      </div>
+
+      <!-- إقرار -->
+      <label>
+        <input type="checkbox" name="agreement" required />
+        أقرّ بأن المداخلة أصلية وغير منشورة من قبل، وألتزم بشروط الملتقى.
+      </label>
+
+      <br /><br />
+      <button type="submit" class="btn-submit">إرسال المداخلة</button>
+    </form>
+
+    <div class="footer">
+      أي استفسار يُرجى مراسلة اللجنة المنظمة على البريد الموضح في النداء للمشاركات.
+    </div>
+  </div>
+
+</body>
+</html>
